@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 parallel marked list search: sqrt-list amplitude bound, not linear union bound",
+  "claim": "List-decoding extraction frontier for parallel marked search on the T1 ladder, anchored to pinned Quantum.markedFunction, Quantum.markedSearchAdvantage, Quantum.sampledEvalDistMap and Quantum.parallelOracleRuntime (VCVio@27feb655). For any parallel program (adaptive rounds, subnormalized/lossy allowed) outputting a list of at most l candidate inputs for a uniformly hidden marked input: (1) exact uniform-mark decomposition of list success; (2) success at most 1 unconditionally; (3) under total round budget q and total point budget Q, success at most min 1 ((sqrt l + 2 sqrt (qQ))^2 / |X|), so list size costs sqrt l in amplitude, strictly beating the naive union bound l (1 + 2 sqrt (qQ))^2 / |X| for l > 1 and qQ > 0; (4) width-budget form (sqrt l + 2 q sqrt k)^2 / |X|; (5) singleton lists recover markedSearchAdvantage exactly; (6) empty list (l = 0) succeeds with probability exactly 0; (7) l = 1 recovers the upstream single-guess bound (1 + 2 sqrt (qQ))^2 / |X|. The guessing term sqrt l is the exact list-decoding extraction cost every QROM extractor outputting l candidates must pay.",
+  "novelty": "Pinned VCVio bounds only the single-guess marked search (markedSearchAdvantage_le_of_isPointBound) and a general single-guess finding theorem whose observable is guess-in-set. No pinned or credited result states a list observable. This bundle proves the reference-execution list bound (zero-oracle list success sums to at most l over all marks, by per-leaf cardinality) and feeds it through the root hybrid to get sqrt l amplitude, with exact decomposition, singleton recovery of the upstream advantage, empty-list zero, and l = 1 recovery of the upstream bound. The sqrt-versus-linear separation from the union bound is the new security content.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.Oracle.ParallelSearch: markedFunction, markedSearchAdvantage, markedSearchAdvantage_le_of_isPointBound (VCVio@27feb655)",
+      "relationship": "Anchor and closest prior work: upstream bounds one guess. It never states a list observable, the reference list-cardinality bound, or sqrt l amplitude; those are proved here, and parts 5 and 7 recover the upstream objects/bound as the singleton case."
+    },
+    {
+      "reference": "VCVio upstream Quantum.Oracle.ParallelFinding: rpow_inv_two_sum_mul_evalDistMap_parallel_le_of_isPointBound, sum_mul_evalDistMap_mem_le",
+      "relationship": "Proof infrastructure: the root hybrid and single-guess reference bound are reused, but their observable is guess-in-hidden-set; the list-membership observable and its cardinality reference bound are new."
+    },
+    {
+      "reference": "pq-theory closed #2337 parallel marked-search advantage at zero queried points",
+      "relationship": "Same marked-search game at zero query points, single guess, exact frontier. This bundle is the positive-budget list-decoding bound for arbitrary q, Q, width and list size l; no zero-point statement is repeated."
+    },
+    {
+      "reference": "pq-theory closed #3125 zero-point parallel-QROM preimage guessing frontier",
+      "relationship": "Mention of markedSearchAdvantage in a zero-point preimage guessing result; different game (preimage mass), no list, no sqrt l amplitude."
+    },
+    {
+      "reference": "pq-theory credited parallel preimage / multi-target bundles (e.g. #3756 target-sum conservation)",
+      "relationship": "Adjacent parallel-oracle extraction mechanism for preimage targets, deliberately excluded: this bundle is the marked-search list observable with sqrt l amplitude, not a preimage target-sum law."
+    }
+  ],
+  "research_direction": "T1 QROM parallel marked search: list-decoding extraction amplitude frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin VCVio@27feb655 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.markedFunction, Quantum.markedSearchAdvantage, Quantum.sampledEvalDistMap, Quantum.parallelOracleRuntime and the ParallelFinding root hybrid are the anchors; the list observable, reference cardinality bound and sqrt-list amplitude bound are new.",
+        "title": "VCVio Quantum Oracle ParallelSearch at 27feb655"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-27: credited pq-theory slug lists (354 + fresh) grep marked/list-search/parallel-search 0 hits; no pq-theory bricks index file exists locally (only bricks-blueprints.txt), so bricks gate is slug+GitHub; GitHub repo:MuncleUscles/pq-theory search markedFunction 0, markedSearchAdvantage 1 closed (#3125, disclosed), ParallelSearch 1 closed (#2337 zero-point, disclosed), list+search+marked 3 closed T5/multi-target (different games). Own pq-theory open PRs 0 before claiming."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-parallel-marked-list-search-sqrt-list-amplitude-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-parallel-marked-list-search-sqrt-list-amplitude-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the parallel marked-search list-decoding bound with sqrt-list amplitude (decomposition, cap, point/width bounds, singleton and l=1 recovery, empty-list zero) for pinned VCVio ParallelSearch. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Bounds list success for the additive bit oracle marking exactly one uniformly hidden input, with list size cap l per leaf and unconditional (subnormalized) success. No lower bound or tightness claim for the sqrt l term, no collision/second-preimage statement, and no claim for oracles marking more than one input."
+}
